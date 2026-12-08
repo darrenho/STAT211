@@ -1,13 +1,13 @@
 ---
-title: "STAT 211: Normal Distribution"
-subtitle: "Computing probabilities and quantiles from this important distribution"
+title: "Topic 5: Normal Distribution"
+subtitle: "STAT 211: Computing probabilities and quantiles from this important distribution"
 
 
 format:
   revealjs:
-    output-file: chapter3normal.html
+    output-file: 5normal.html
   html: 
-    output-file: chapter3normalPrintable.html
+    output-file: 5normalPrintable.html
 ---
 
 ```{r loadPacks}
