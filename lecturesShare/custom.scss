@@ -1,0 +1,48 @@
+/*-- scss:defaults --*/
+
+$presentation-title-slide-text-align: left;
+
+// fonts
+
+// colors
+$presentation-heading-color: #172C91; // Example: Blue
+$body-bg: #fff !default;
+$body-color: #000 !default;
+$link-color: #00008b !default;
+$code-block-bg: #f2f2f2;
+$code-block-font-size: 0.7em;
+
+$presentation-font-smaller: 0.7rem;
+
+/*-- scss:rules --*/
+
+.author, .date {
+  font-size: 34px;
+}
+
+.definition {
+  font-weight: bold;
+  color: green;
+}
+
+.example {
+  font-weight: bold;
+  color: green;
+  font-variant: small-caps
+}
+
+.subscript {
+  font-weight: light;
+  color: grey;
+  font-size: 26px;
+}
+
+.emphasis {
+  font-style: italic;
+}
+
+.smallCap {
+  font-weight: bold;
+  color: green;
+  font-variant: small-caps
+}

@@ -1,0 +1,849 @@
+---
+title: "STAT 211: Normal Distribution"
+subtitle: "Computing probabilities and quantiles from this important distribution"
+
+
+format:
+  revealjs:
+    output-file: chapter3normal.html
+  html: 
+    output-file: chapter3normalPrintable.html
+---
+
+```{r loadPacks}
+#| echo: false
+require(ggplot2)
+```
+
+# The Normal Distribution
+
+## Defining the normal distribution{.scrollable}
+
+The [normal]{.definition} (also known as 'Gaussian') is $X\sim N(\mu_X,\sigma_X^2)$:
+
+-   $\mu_X$ is the expected value ($E[X]$)
+-   $\sigma_X^2$ is the variance of ($Var[X]$)
+
+:::::: columns
+::: {.column width="50%"}
+
+It is continuous and has pdf:
+
+$$ 
+f_X(x)=\frac1{(2\pi\sigma_X^2)^{1/2}}e^{-\frac{(x-\mu_X)^2}{2\sigma_X^2}} 
+$$
+
+[(Just like the binomial, you don't need to memorize this formula for this class)]{.subscript}
+
+:::
+
+::: {.column width="50%"}
+
+For $\mu_X = 5$ and $\sigma_X^2 = 9$:
+
+```{r}
+#| label: pdfPlot
+#| echo: false
+#| warning: false
+#| fig-asp: 1
+#| out-width: "60%" 
+x       = 4
+mu      = 5
+sigmaSq = 9
+lab     = 'x'
+
+funcShaded <- function(x, lower_bound) {
+    y = dnorm(x, mean = mu, sd = sqrt(sigmaSq))
+    y[x >= lower_bound] <- NA
+    return(y)
+}
+
+xMin = mu - sqrt(sigmaSq)*4
+xMax = mu + sqrt(sigmaSq)*4
+ggplot(data.frame(x = c(xMin, xMax)), aes(x = x)) + 
+    stat_function(fun = dnorm, args = list(mean = mu, sd = sqrt(sigmaSq))) + 
+    scale_x_continuous(name = lab) + scale_y_continuous(name = "f(x)")
+```
+
+
+:::
+::::::
+## Computing probabilities: old vs. new 
+
+Computing probabilities with the normal **requires** computers
+
+:::::: columns
+::: {.column width="50%"}
+
+In times of yore, this meant using tables:
+
+![](figures/normalTable.png){width="350%" fig-alt="Standard Normal Table for getting probabilities from Z-scores"}
+:::
+::: {.column width="50%"}
+
+Now, we can just use a computer:
+
+```{r}
+#| echo: true
+pnorm(1.8,0,1)
+pnorm(1.89,0,1)
+```
+
+:::
+::::::
+
+# Computing Probabilities and Values
+
+## Computing probabilities
+
+
+We will always write $X\sim N(\mu_X,\sigma_X^2)$ for the normal
+
+R syntax will be specified with $\mu_X$ and $\sigma_X = \sqrt{\sigma_X^2}$ instead
+
+[Example]{.example}
+
+If $X \sim N(5,9)$, then the probability $X$ is less than 4 is:
+
+``` {.r code-line-numbers="1|2-3|4"}
+x       = 4
+mu      = 5
+sigmaSq = 9
+pnorm(x, mu, sqrt(sigmaSq))
+```
+
+```{r introNormalProb}
+#| echo: false
+x       = 4
+mu      = 5
+sigmaSq = 9
+pnorm(x, mu, sqrt(sigmaSq))
+```
+
+## Computing values (quantiles) {.scrollable}
+
+
+Continuing with $X \sim N(5,9)$:
+
+[(that is, normal with expected value 5 and variance 9)]{.subscript}
+
+:::{.scrolling}
+
+
+:::::: columns
+::: {.column width="50%"}
+
+[Recall:]{.example} 
+
+For a value $x = 4$, $P(X \leq 4)$:
+
+```{r}
+#| echo: true
+pnorm(4,5,3)
+```
+
+
+:::
+
+::: {.column width="50%"}
+
+```{r}
+#| label: normalProbPlot
+#| echo: false
+#| warning: false
+#| fig-asp: 1
+#| out-width: "100%" 
+x       = 4
+mu      = 5
+sigmaSq = 9
+lab     = 'x'
+
+funcShaded <- function(x, lower_bound) {
+    y = dnorm(x, mean = mu, sd = sqrt(sigmaSq))
+    y[x >= lower_bound] <- NA
+    return(y)
+}
+
+xMin = mu - sqrt(sigmaSq)*4
+xMax = mu + sqrt(sigmaSq)*4
+ggplot(data.frame(x = c(xMin, xMax)), aes(x = x)) + 
+    stat_function(fun = dnorm, args = list(mean = mu, sd = sqrt(sigmaSq))) + 
+    stat_function(fun = funcShaded, args = list(lower_bound = x), 
+                  geom = "area", fill = 'lightblue', alpha = .5) +
+    scale_x_continuous(name = lab) + scale_y_continuous(name = "f(x)")
+```
+
+
+:::
+::::::
+
+
+Now, let's ask the **opposite** question!
+
+For a fixed probability $p$, what is the value $x$ so that $P(X \leq x) = p$?
+
+This value is called a [quantile]{.definition}
+
+
+:::::: columns
+::: {.column width="50%"}
+
+[Example:]{.example} 
+
+What $x$ makes $P(X\leq x) = .7$?
+
+```{r}
+#| echo: true
+qnorm(.7,5,3)
+```
+:::
+
+::: {.column width="50%"}
+
+```{r}
+#| label: normalQuantilePlot
+#| echo: false
+#| fig-asp: 1
+#| out-width: "100%" 
+x   = qnorm(.7,mu,sqrt(sigmaSq))
+lab = 'x' 
+
+funcShaded <- function(x, lower_bound) {
+    y = dnorm(x, mean = mu, sd = sqrt(sigmaSq))
+    y[x >= lower_bound] <- NA
+    return(y)
+}
+
+xMin = mu - sqrt(sigmaSq)*4
+xMax = mu + sqrt(sigmaSq)*4
+print(ggplot(data.frame(x = c(xMin, xMax)), aes(x = x)) + 
+    stat_function(fun = dnorm, args = list(mean = mu, sd = sqrt(sigmaSq))) + 
+    stat_function(fun = funcShaded, args = list(lower_bound = x), 
+                  geom = "area", fill = 'lightblue', alpha = .5) +
+    scale_x_continuous(name = lab) + scale_y_continuous(name = "f(x)"))
+```
+
+:::
+::::::
+
+:::
+
+
+
+## Using pnorm and qnorm 
+
+[Concept Check:]{.example} What would each of the following codes produce?
+
+```{r}
+#| echo: true
+#| eval: false
+qnorm( pnorm(3,0,1), 0, 1)
+```
+
+. . .
+
+```{r}
+#| echo: false
+#| eval: true
+qnorm( pnorm(3,0,1), 0, 1)
+```
+
+. . .
+
+```{r}
+#| echo: true
+#| eval: false
+pnorm( qnorm(.2,0,1), 0, 1)
+```
+
+. . .
+
+```{r}
+#| echo: false
+#| eval: true
+pnorm( qnorm(.2,0,1), 0, 1)
+```
+
+## Computing probabilities and values 
+
+Suppose $X \sim N(-3.2, 100)$
+
+[that is, normal with expected value -3.2 and variance 100]{.subscript}
+
+[Probability:]{.smallCap} What is the probability $X$ equals 0?
+
+. . .
+
+This is always zero!
+
+. . .
+
+[Probability:]{.smallCap} What is the probability $X$ is less than 0?
+
+. . .
+
+```{r}
+#| echo: true
+pnorm(0,-3.2,sqrt(100))
+```
+
+. . .
+
+[Values:]{.smallCap} at what value $x$ does $P(X\leq x) = .05$?
+
+. . .
+
+```{r}
+#| echo: true
+qnorm(.05,-3.2,sqrt(100))
+```
+
+## Computing probabilities: SATs {.scrollable}
+
+
+
+[Example]{.example}
+
+The scores on the SAT math section are $X \sim N(520,3600)$
+
+:::{.scrolling}
+
+[(that is, normal with expected value 520 and variance 3600)]{.subscript}
+
+What is the probability someone scores less than 600?
+
+
+::: {.fragment}
+$P(X \leq 600) = \text{what probability?}$
+:::
+
+::: {.fragment}
+:::::: columns
+::: {.column width="52%"}
+
+```{r SATprobEcho}
+#| echo: true
+x       = 600
+mu      = 520
+sigmaSq = 3600
+pnorm(x, mu, sqrt(sigmaSq))
+```
+
+:::
+::: {.column width="48%"}
+
+
+```{r}
+#| label: SATprobabilityNoEcho
+#| echo: false
+#| fig-asp: 1
+#| out-width: "120%" 
+x       = 600
+mu      = 520
+sigmaSq = 3600
+
+funcShaded <- function(x, lower_bound) {
+    y = dnorm(x, mean = mu, sd = sqrt(sigmaSq))
+    y[x >= lower_bound] <- NA
+    return(y)
+}
+
+xMin = mu - sqrt(sigmaSq)*4
+xMax = mu + sqrt(sigmaSq)*4
+ggplot(data.frame(x = c(xMin, xMax)), aes(x = x)) + 
+    stat_function(fun = dnorm, args = list(mean = mu, sd = sqrt(sigmaSq))) + 
+    stat_function(fun = funcShaded, args = list(lower_bound = x), 
+                  geom = "area", fill = 'lightblue', alpha = .5) +
+    scale_x_continuous(name = "Score") + scale_y_continuous(name = "f(x)")
+```
+
+
+:::
+::::::
+:::
+:::
+## Computing values: SATs  {.scrollable}
+
+
+[Example]{.example}
+
+The scores on the SAT math section are $X \sim N(520,3600)$
+
+:::{.scrolling}
+
+The stats dept. admits students scoring above $96^{th}$ percentile
+
+What is the cutoff score ($x$) for recruitment by the stats dept.?
+
+::: {.fragment}
+
+$P(X \leq x) = 0.96$
+
+:::
+
+::: {.fragment}
+
+:::::: columns
+::: {.column width="52%"}
+
+```{r SATvalueEcho}
+#| echo: true
+prob    = .96
+mu      = 520
+sigmaSq = 3600
+qnorm(prob, mu, sqrt(sigmaSq))
+```
+
+:::
+
+::: {.column width="48%"}
+```{r}
+#| label: SATvalueNoEcho
+#| echo: false
+#| fig-asp: 1
+#| out-width: "100%" 
+x       = qnorm(prob, mu, sqrt(sigmaSq))
+mu      = 520
+sigmaSq = 3600
+
+funcShaded <- function(x, lower_bound) {
+    y = dnorm(x, mean = mu, sd = sqrt(sigmaSq))
+    y[x >= lower_bound] <- NA
+    return(y)
+}
+
+xMin = mu - sqrt(sigmaSq)*4
+xMax = mu + sqrt(sigmaSq)*4
+ggplot(data.frame(x = c(xMin, xMax)), aes(x = x)) + 
+    stat_function(fun = dnorm, args = list(mean = mu, sd = sqrt(sigmaSq))) + 
+    stat_function(fun = funcShaded, args = list(lower_bound = x), 
+                  geom = "area", fill = 'lightblue', alpha = .5) +
+    scale_x_continuous(name = "Score") + scale_y_continuous(name = "f(x)")
+```
+:::
+::::::
+:::
+:::
+
+```{=html}
+<!--
+To Future Darren: Put this after we introduce correlation
+## Properties of Normal Distribution
+
+A [linear combination]{.definition} comes from 'summing' 'products', like:
+
+$$
+3x + 4y + 5z
+$$
+
+We can form [linear combinations]{.definition} of rvs too
+
+In particular, any linear combination of Normal rvs is again a Normal:
+-->
+```
+
+# Transformations
+
+## Transforming Normals: $aX + b$ {#transformingNormals}
+
+Suppose again $X \sim N(\mu_X, \sigma_X^2)$
+
+If we multiply/add constants $a,b$ to $X$ to form a new rv $Y$:
+
+$$
+Y  = aX + b 
+$$
+
+then $Y \sim N(a\mu_X + b, a^2 \sigma_X^2)$
+
+[(This should remind you of our $E[X]$ and $Var[X]$ results)]{.subscript}
+
+[Example:]{.example}
+
+If $X \sim N(150,100)$ then
+
+$$
+Y = 3X + 30 \sim N(480, 900)
+$$
+
+## Transforming Normals: inches to cm {.scrollable}
+
+
+
+
+
+:::{.scrolling}
+
+![](figures/steelRuler.png){width="50%" fig-alt="Measuring to a shoulder on a machined part with a steel rule"}
+
+
+We are measuring a machined part using a ruler on a .01" scale
+
+
+If several people measure, they will get some random amount of measurement error:
+
+$$
+X \sim N(.875, .00005)
+$$
+
+What is the probability that that a measurement will be within $\pm$.01 centimeters?
+
+[(An inch is 2.54 cm)]{.subscript}
+
+
+
+$Y = 2.54X$, therefore $Y \sim N(2.54*.875,  2.54^2*.00005) = N(2.2225,  0.00032)$
+
+
+\begin{align}
+P(2.2225 - .01 \leq Y \leq 2.2225 + .01) & = \\
+ = P(2.2125 \leq Y \leq 2.2325) & \\
+ = F(2.2325) - F(2.2125)
+\end{align}
+
+
+
+```{r transformNormalInchCM}
+#| echo: true
+mu      = 2.54*.875
+sigmaSq = 2.54^2*.00005
+pnorm(mu + .01, mu, sqrt(sigmaSq)) - 
+    pnorm(mu - .01, mu, sqrt(sigmaSq))
+```
+
+:::
+
+## The Standard Normal Distribution 
+
+
+When $\mu=0$ and $\sigma=1$, we call it the [standard normal]{.definition}
+
+$$
+f_Z(z)=\frac1{\sqrt{2\pi}}e^{-z^2/2},\,\,-\infty<z<\infty.
+$$
+
+[(Once again, you don't need to know this formula for this class)]{.subscript}
+
+The standard normal will be notated as: $Z \sim N(0,1)$
+
+## Standardization
+
+Going from a general normal to a standard normal is known as [standardization]{.definition}
+
+$$
+X \sim N(\mu_X, \sigma_X^2) \longrightarrow Z = \frac{X - \mu_X}{\sigma_X} \sim N(0,1)
+$$
+
+
+The opposite (actually, the [inverse]{.definition}) is true
+
+$$
+Z \sim N(0, 1) \longrightarrow X = Z \cdot \sigma_X + \mu_X \sim N(\mu_X,\sigma_X^2)
+$$
+
+[(this is using the results in [Transforming Normals](#transformingNormals))]{.subscript}
+
+
+# Z-scores: How to compare values
+ 
+## Z-scores: Comparing values {.scrollable}
+
+The [z-score]{.definition} can be computed:
+
+$$
+\text{z-score} = \frac{x - \mu_X}{\sigma_X}
+$$
+
+:::{.scrolling}
+
+[(For a value $x$ from a distribution with mean $\mu_X$ and variance $\sigma_X^2$)]{.subscript}
+
+[Question:]{.smallCap} Which of the two values from two different distributions is more [unusual]{.emphasis}?
+
+
+[Answer:]{.smallCap} Whichever z-score has larger [magnitude]{.emphasis} 
+
+[(that is, largest \|z-score\|)]{.subscript}
+
+
+
+[Example:]{.example} We want to compare Olympic records in men's and women's sprinting. Which is more unusual?
+
+| Category |  Men's | Women's |
+|----------|------:|-------:|
+| average ($\mu$)  |  $\mu_M = 9.85$ |  $\mu_W = 10.83$ |
+| variance ($\sigma^2$) | $\sigma_M^2 = .0057$ |  $\sigma_W^2 = .0049$ |
+| record   |  $x = 9.63$ |  $x = 10.61$ |
+
+: Table of Olympic Sprinting times (s)
+
+Let's compute the two [z-scores]{.definition}:
+
+:::::: columns
+::: {.column width="67%"}
+
+```{r zScoreExample}
+#| echo: true
+zScoreM = (9.63 - 9.85)/sqrt(.0057)
+zScoreM
+zScoreW = (10.61 - 10.83)/sqrt(.0049)
+zScoreW
+```
+
+:::
+
+::: {.column width="33%"}
+
+:::{.fragment}
+The women's result is more unusual
+:::
+
+:::
+::::::
+
+The z-score for men is $\text{z-score}_M$ = `r round(zScoreM,3)` while for women it is $\text{z-score}_W$ = `r round(zScoreW,3)`
+
+:::
+
+## Z-scores: Another application {.scrollable}
+
+Another use of [z-scores]{.definition}: what value $x$ would be equally as unusual?
+
+[Answer:]{.smallCap} Choose the $x$ so that the z-scores are [equal]{.emphasis}
+
+:::{.scrolling}
+
+
+
+[Example:]{.example} What time for a men's sprinter would be equivalent to the female record?
+
+| Category |  Men's | Women's |
+|----------|------:|-------:|
+| average ($\mu$)  |  $\mu_M = 9.85$ |  $\mu_W = 10.83$ |
+| variance ($\sigma^2$) | $\sigma_M^2 = .0057$ |  $\sigma_W^2 = .0049$ |
+| record   |  $x = 9.63$ |  $x = 10.61$ |
+
+: Table of Olympic Sprinting times (s)
+
+
+We previously found the female z-score: 
+
+$$
+\text{z-score}_W = \frac{10.61 - \mu_W}{\sigma_W} = \frac{10.61 - 10.83}{\sqrt{.0049}}
+$$
+= `r round(zScoreW,3)`
+
+To find the equivalent time, we need to [unstandardize]{.definition
+}
+$$
+\text{z-score}_W*\sigma_M  + \mu_M = x
+$$
+
+Here, use
+ 
+-   z-score from the female sprinters
+-   the $\mu_M$ and $\sigma_M$ from the male sprinters ($\mu_M = 9.85$, $\sigma_M^2 = .0057$)
+
+```{r zScoreExampleValue}
+#| echo: true
+x = zScoreW * sqrt(.0057) + 9.85
+x
+```
+
+The male record would need to be `r round(x,3)` seconds to be as unusual as the female record.
+
+:::
+
+# Empirical Rule: A quick guide to normal probabilities
+
+## Empirical rule {.scrollable}
+
+
+
+Values from normal distributions contain predictable amounts of probability
+
+This is the [empirical rule:]{.definition}
+
+:::{.scrolling}
+
+-   [$P( |Z| \leq 1) = 0.683$]{.lightbluetext} ($\sim \frac{2}{3}$ obs. within 1 $\sigma$)
+-   [$P( |Z| \leq 2) = 0.954$]{.lightgreentext} ($\sim \frac{19}{20}$ obs. within 2 $\sigma$)
+-   [$P( |Z| \leq 3) = 0.997$]{.lightredtext} ($\sim \frac{99}{100}$ obs. within 3 $\sigma$)
+
+
+:::::: columns
+::: {.column width="33%"}
+
+```{r}
+#| label: normalEmpRuleGeneral1
+#| echo: false
+#| fig-asp: 1
+#| out-width: "110%"
+
+mu      = 0
+sigmaSq = 1
+lab     = 'x' 
+
+funcShaded <- function(x, lower_bound) {
+    y = dnorm(x, mean = mu, sd = sqrt(sigmaSq))
+    y[x >= lower_bound | x <= -lower_bound] <- NA
+    return(y)
+}
+
+xMin = mu - sqrt(sigmaSq)*4
+xMax = mu + sqrt(sigmaSq)*4
+outPlot = ggplot(data.frame(x = c(xMin, xMax)), aes(x = x)) + 
+    stat_function(fun = dnorm, args = list(mean = mu, sd = sqrt(sigmaSq))) + 
+    stat_function(fun = funcShaded, args = list(lower_bound = 1), 
+                  geom = "area", fill = 'lightblue', alpha = .5) +
+    scale_x_continuous(name = lab) + scale_y_continuous(name = "f(x)")
+outPlot
+```
+
+[probability = 0.68]{.lightbluetext}
+:::
+
+::: {.column width="33%"}
+```{r}
+#| label: normalEmpRuleGeneral2
+#| echo: false
+#| fig-asp: 1
+#| out-width: "110%"
+
+outPlot = ggplot(data.frame(x = c(xMin, xMax)), aes(x = x)) + 
+    stat_function(fun = dnorm, args = list(mean = mu, sd = sqrt(sigmaSq))) + 
+stat_function(fun = funcShaded, args = list(lower_bound = 2), 
+                  geom = "area", fill = 'lightgreen', alpha = .5)  +
+    scale_x_continuous(name = lab) + scale_y_continuous(name = "f(x)")
+outPlot
+```
+[probability = 0.95]{.lightgreentext}
+:::
+
+::: {.column width="33%"}
+```{r}
+#| label: normalEmpRuleGeneral3
+#| echo: false
+#| fig-asp: 1
+#| out-width: "110%"
+
+outPlot = ggplot(data.frame(x = c(xMin, xMax)), aes(x = x)) + 
+    stat_function(fun = dnorm, args = list(mean = mu, sd = sqrt(sigmaSq))) + 
+stat_function(fun = funcShaded, args = list(lower_bound = 3), 
+                  geom = "area", fill = 'lightcoral', alpha = .5)   +
+    scale_x_continuous(name = lab) + scale_y_continuous(name = "f(x)")
+outPlot
+```
+[probability = 0.997]{.lightredtext}
+:::
+::::::
+
+```{=html}
+<!--
+-   [$P( |X - \mu| \leq \sigma) = 0.683$]{.lightbluetext}
+-   [$P( |X - \mu| \leq 2\sigma) = 0.954$]{.lightgreentext}
+-   [$P( |X - \mu| \leq 3\sigma) = 0.997$]{.lightredtext}
+:::
+-->
+```
+
+<!-- ::: {.column width="10%"} -->
+
+<!-- empty column to create gap -->
+
+<!--::: -->
+
+```{=html}
+<!--
+::: {.column width="50%"}
+-   $P( |Z| \leq 1) = 0.683$
+-   $P( |Z| \leq 2) = 0.954$
+-   $P( |Z| \leq 3) = 0.997$
+:::
+::::::
+-->
+```
+
+:::
+
+## Empirical rule: Pulsar example {.scrollable}
+
+
+```{r}
+#| label: normalEmpRuleExample
+#| echo: false
+#| fig-asp: .3
+#| out-width: "210%"
+n     = 29
+mu    = 5
+sigma = mu/4
+
+set.seed(4)
+x = round(rnorm(n,mu,sigma),1)
+```
+
+In looking at a sample of `r n` pulsar stars, they had periodicity:
+
+```{r}
+#| label: normalEmpRuleExample2
+#| echo: false
+#| fig-asp: .3
+#| out-width: "210%"
+
+plot(x,rep(0,n),pch=3,xlab='periodicity',ylab='',xlim=c(mu-3*sigma,mu+3*sigma),yaxt='n',xaxt='n')
+axis(1,at=seq(round(mu-3*sigma,0),round(mu+3*sigma,0),by=.5),
+     labels=seq(round(mu-3*sigma,0),round(mu+3*sigma,0),by=.5)
+     )
+
+```
+
+What is the approximate standard deviation using the empirical rule?
+
+. . .
+
+`r paste('x = c(',paste(x,collapse=','),')',sep='')`
+
+This has sample standard deviation = `r sd(x)`
+
+## A (potentially) helpful applet  {.nostretch .scrollable} 
+
+On exams, there will be a link to an applet:  [Probability applet](https://people.tamu.edu/~scottcrawford/ftable.html){.external target="_blank"}
+
+
+[Note: This applet is totally optional and unnecessary if you use R]{.emphasis}
+
+
+
+:::{.scrolling}
+![](figures/appletScott.png){width=700px fig-alt="Standard Normal Table for getting probabilities from Z-scores"}
+
+
+Returning to SAT example:
+
+```{r SATprobRevisit}
+#| echo: true
+x       = 600
+mu      = 520
+sigmaSq = 3600
+pnorm(x, mu, sqrt(sigmaSq))
+qnorm(.96, mu, sqrt(sigmaSq))
+```
+
+To use the applet
+
+-   [Probability:]{.smallCap} we need the z-score = `r (600 - 520)/sqrt(sigmaSq)`
+-   [Value:]{.smallCap} We need to get standardized z-score from applet and then unstandardize to get value.
+
+```{r SATvalueRevisit}
+#| echo: true
+1.751*sqrt(sigmaSq) + mu
+```
+
+[(here, 1.751 came from the applet by using the probability .96 from SAT example)]{.subscript}
+:::
+
+## We'll be back...
+
+The normal plays a [central]{.emphasis} role in probability and statistics
+
+We will return to it later during [sampling distributions]{.smallCap}...
