@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>STAT 211: Normal Distribution</title>
+<title>Topic 5: Normal Distribution</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -64,17 +64,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 
-<script src="chapter3normal_files/libs/clipboard/clipboard.min.js"></script>
-<script src="chapter3normal_files/libs/quarto-html/quarto.js" type="module"></script>
-<script src="chapter3normal_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="chapter3normal_files/libs/quarto-html/popper.min.js"></script>
-<script src="chapter3normal_files/libs/quarto-html/tippy.umd.min.js"></script>
-<script src="chapter3normal_files/libs/quarto-html/anchor.min.js"></script>
-<link href="chapter3normal_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="chapter3normal_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="chapter3normal_files/libs/bootstrap/bootstrap.min.js"></script>
-<link href="chapter3normal_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="chapter3normal_files/libs/bootstrap/bootstrap-917079515d91bccb85b543faf8aa8bb6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="5normal_files/libs/clipboard/clipboard.min.js"></script>
+<script src="5normal_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="5normal_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="5normal_files/libs/quarto-html/popper.min.js"></script>
+<script src="5normal_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="5normal_files/libs/quarto-html/anchor.min.js"></script>
+<link href="5normal_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="5normal_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="5normal_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="5normal_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="5normal_files/libs/bootstrap/bootstrap-917079515d91bccb85b543faf8aa8bb6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -112,13 +112,13 @@ window.Quarto = {
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
 <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="chapter3normal.html"><i class="bi bi-file-slides"></i>RevealJS</a></li></ul></div></div>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="5normal.html"><i class="bi bi-file-slides"></i>RevealJS</a></li></ul></div></div>
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">STAT 211: Normal Distribution</h1>
-<p class="subtitle lead">Computing probabilities and quantiles from this important distribution</p>
+<h1 class="title">Topic 5: Normal Distribution</h1>
+<p class="subtitle lead">STAT 211: Computing probabilities and quantiles from this important distribution</p>
 </div>
 
 
@@ -157,7 +157,7 @@ f_X(x)=\frac1{(2\pi\sigma_X^2)^{1/2}}e^{-\frac{(x-\mu_X)^2}{2\sigma_X^2}}
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="chapter3normal_files/figure-html/pdfPlot-1.png" class="img-fluid figure-img" style="width:60.0%"></p>
+<p><img src="5normal_files/figure-html/pdfPlot-1.png" class="img-fluid figure-img" style="width:60.0%"></p>
 </figure>
 </div>
 </div>
@@ -226,7 +226,7 @@ f_X(x)=\frac1{(2\pi\sigma_X^2)^{1/2}}e^{-\frac{(x-\mu_X)^2}{2\sigma_X^2}}
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="chapter3normal_files/figure-html/normalProbPlot-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<p><img src="5normal_files/figure-html/normalProbPlot-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 </div>
@@ -251,7 +251,7 @@ f_X(x)=\frac1{(2\pi\sigma_X^2)^{1/2}}e^{-\frac{(x-\mu_X)^2}{2\sigma_X^2}}
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="chapter3normal_files/figure-html/normalQuantilePlot-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<p><img src="5normal_files/figure-html/normalQuantilePlot-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 </div>
@@ -336,7 +336,7 @@ f_X(x)=\frac1{(2\pi\sigma_X^2)^{1/2}}e^{-\frac{(x-\mu_X)^2}{2\sigma_X^2}}
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="chapter3normal_files/figure-html/SATprobabilityNoEcho-1.png" class="img-fluid figure-img" style="width:120.0%"></p>
+<p><img src="5normal_files/figure-html/SATprobabilityNoEcho-1.png" class="img-fluid figure-img" style="width:120.0%"></p>
 </figure>
 </div>
 </div>
@@ -373,7 +373,7 @@ f_X(x)=\frac1{(2\pi\sigma_X^2)^{1/2}}e^{-\frac{(x-\mu_X)^2}{2\sigma_X^2}}
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="chapter3normal_files/figure-html/SATvalueNoEcho-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<p><img src="5normal_files/figure-html/SATvalueNoEcho-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 </div>
@@ -604,7 +604,7 @@ Z \sim N(0, 1) \longrightarrow X = Z \cdot \sigma_X + \mu_X \sim N(\mu_X,\sigma_
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="chapter3normal_files/figure-html/normalEmpRuleGeneral1-1.png" class="img-fluid figure-img" style="width:110.0%"></p>
+<p><img src="5normal_files/figure-html/normalEmpRuleGeneral1-1.png" class="img-fluid figure-img" style="width:110.0%"></p>
 </figure>
 </div>
 </div>
@@ -615,7 +615,7 @@ Z \sim N(0, 1) \longrightarrow X = Z \cdot \sigma_X + \mu_X \sim N(\mu_X,\sigma_
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="chapter3normal_files/figure-html/normalEmpRuleGeneral2-1.png" class="img-fluid figure-img" style="width:110.0%"></p>
+<p><img src="5normal_files/figure-html/normalEmpRuleGeneral2-1.png" class="img-fluid figure-img" style="width:110.0%"></p>
 </figure>
 </div>
 </div>
@@ -626,7 +626,7 @@ Z \sim N(0, 1) \longrightarrow X = Z \cdot \sigma_X + \mu_X \sim N(\mu_X,\sigma_
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="chapter3normal_files/figure-html/normalEmpRuleGeneral3-1.png" class="img-fluid figure-img" style="width:110.0%"></p>
+<p><img src="5normal_files/figure-html/normalEmpRuleGeneral3-1.png" class="img-fluid figure-img" style="width:110.0%"></p>
 </figure>
 </div>
 </div>
@@ -660,7 +660,7 @@ Z \sim N(0, 1) \longrightarrow X = Z \cdot \sigma_X + \mu_X \sim N(\mu_X,\sigma_
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="chapter3normal_files/figure-html/normalEmpRuleExample2-1.png" class="img-fluid figure-img" style="width:210.0%"></p>
+<p><img src="5normal_files/figure-html/normalEmpRuleExample2-1.png" class="img-fluid figure-img" style="width:210.0%"></p>
 </figure>
 </div>
 </div>
