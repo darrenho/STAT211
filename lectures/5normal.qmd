@@ -1,5 +1,5 @@
 ---
-title: "Topic 5: Normal Distribution (Change)"
+title: "Topic 5: Normal Distribution"
 subtitle: "STAT 211: Computing probabilities and quantiles from this important distribution"
 
 
